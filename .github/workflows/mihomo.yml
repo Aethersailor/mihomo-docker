@@ -11,9 +11,6 @@ on:
       - '!.github/**'
       - '!AGENTS.md'
       - '.github/workflows/mihomo.yml'
-  schedule:
-    - cron: '23 3 * * *'
-    - cron: '23 15 * * *'
   workflow_dispatch:
     inputs:
       channel:
@@ -94,7 +91,7 @@ jobs:
         if: steps.config.outputs.enabled == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-          FORCE_SYNC: ${{ inputs.force || (github.event_name == 'schedule' && github.event.schedule == '23 3 * * *') || 'false' }}
+          FORCE_SYNC: ${{ inputs.force || 'false' }}
           CHANNEL: ${{ matrix.channel }}
         run: python3 scripts/sync.py --channel "$CHANNEL"
       - name: Reconcile withdrawn upstream releases
